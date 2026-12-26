@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bonus | Altheir &amp; Furax</title>
+<meta name="claude:search" content="Site de la chaîne YouTube Altheir &amp; Furax, un duo de vidéastes qui fait des parodies. On y trouve les liens vers les vidéos, les Twitch, les réseaux et le contact. Style rouge à gros titres, bandeau défilant et cartes de vidéos.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<link rel="icon" href="img/6b93cb47d7.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Altheir &amp; Furax">
+<meta property="og:description" content="Deux jeunes vidéastes, des vidéos à but parodique.">
+<meta property="og:url" content="https://altheirfurax.fr/">
+<meta property="og:image" content="https://altheirfurax.fr/apercu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e5232b">
+</head>
+<body>
+<nav><a href="index.html" style="display:flex;align-items:center;gap:.6rem"><img src="img/6b93cb47d7.jpg" alt="" width="40" height="40" style="border-radius:50%;border:2px solid var(--red)">Altheir &amp; Furax</a><a class="page" href="index.html">Accueil</a><a class="page" href="decouvrir.html">Découvrir</a><a class="page" href="galerie.html">Galerie</a><a class="page" href="bonus.html" aria-current="page">Bonus</a><a class="btn" href="https://www.youtube.com/@AltheirAndFurax?sub_confirmation=1" target="_blank" rel="noopener">S’abonner</a></nav>
+<main id="top">
+<section id="jeu"><h2>Attrape ton train</h2><p style="margin-bottom:1rem">Appuyez quand une porte <b>jaune</b> est devant vous. Porte <b>grise</b> : mauvais train, ne touchez à rien ! Clic, toucher ou barre d’espace.</p><div class="who"><canvas id="gare" width="720" height="300" role="img" aria-label="Jeu : un train passe devant le quai"></canvas><p id="score" role="status">Prêt ? Vous avez 3 vies.</p><button type="button" class="btn" id="monte" style="border:0;cursor:pointer;font-size:1.1rem">Jouer</button></div></section>
+<section id="live"><h2>Les lives</h2><div class="grid lives"><div class="who" data-chaine="Altheir63"><h3>Altheir</h3><div class="ecran"><p>Le stream s’affichera ici une fois le site en ligne sur son adresse.</p></div><a class="btn" href="https://www.twitch.tv/Altheir63" target="_blank" rel="noopener">Ouvrir sur Twitch</a></div><div class="who" data-chaine="JustFurax_"><h3>JustFurax</h3><div class="ecran"><p>Le stream s’affichera ici une fois le site en ligne sur son adresse.</p></div><a class="btn" href="https://www.twitch.tv/JustFurax_" target="_blank" rel="noopener">Ouvrir sur Twitch</a></div></div></section>
+<section id="replique"><h2>La réplique du jour</h2><blockquote id="q">« Eh furax tu sais quoi ? Je vais encore rater mon train là. »</blockquote><p>Trailer de Train.exe</p></section>
+<section id="fans"><h2>Le coin des fans</h2><p style="margin-bottom:1rem">Montages, dessins, commentaires : partagez vos créations sur le Discord. Avec votre accord, elles pourront apparaître ici.</p><a class="btn" href="https://discord.gg/PkP5BD3" target="_blank" rel="noopener">Envoyer une création</a></section>
+<section id="faq"><h2>Posez vos questions</h2><div class="who"><label for="question">Votre question</label><textarea id="question" rows="4" maxlength="500"></textarea><a class="btn" id="envoi" href="mailto:altheirandfurax@gmail.com?subject=Question">Envoyer par e-mail</a><p>Rien ne s’affiche sur le site sans que nous l’ayons lu.</p></div></section>
+</main>
+<footer class="terminus"><div class="rail" aria-hidden="true"><div class="rame"><b></b><b></b><b></b></div></div>
+<img src="img/6b93cb47d7.jpg" alt="" width="72" height="72"><p class="nom">Altheir <span>&amp;</span> Furax</p>
+<p>Terminus, tout le monde descend. Sauf ceux qui ont encore raté leur train.</p>
+<p class="liens"><a href="https://www.youtube.com/@AltheirAndFurax" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/PkP5BD3" target="_blank" rel="noopener">Discord</a><a href="mailto:altheirandfurax@gmail.com">E-mail</a><a href="#top">Remonter</a></p></footer>
+<div id="fish" role="dialog" aria-label="Team Fish" hidden><div class="carte"><img alt="Miniature « Fish, El Big Boss »"><b>Team Fish</b><p>Félicitations, vous venez de rejoindre la Team Fish. El Big Boss vous remercie.</p><button type="button">Accepter mon destin</button></div></div>
+<div id="prog" aria-hidden="true"></div><button type="button" id="haut" aria-label="Retour en haut" hidden>↑</button>
+<dialog id="lecteur" aria-label="Lecteur vidéo"><div></div><button type="button">Fermer</button><a target="_blank" rel="noopener">Ouvrir sur YouTube</a></dialog>
+<div id="toast" role="status"></div>
+<script>
+(()=>{const h=location.hostname;if(!/(^|\.)altheirfurax\.fr$|\.github\.io$/.test(h))return;
+document.querySelectorAll('[data-chaine]').forEach(c=>{const f=document.createElement('iframe');f.src='https://player.twitch.tv/?channel='+c.dataset.chaine+'&autoplay=false&parent='+h;f.title='Stream Twitch de '+c.dataset.chaine;f.allowFullscreen=true;f.loading='lazy';f.style.cssText='display:block;width:100%;aspect-ratio:16/9;min-height:300px;border:0';
+c.querySelector('.ecran').replaceChildren(f)})})();
+</script>
+<script>
+(()=>{const f=document.getElementById('fish'),b=f.querySelector('button');let n=0,t;
+document.querySelector('nav img').addEventListener('click',e=>{e.preventDefault();clearTimeout(t);t=setTimeout(()=>n=0,2000);if(++n===5){n=0;f.hidden=false;b.focus()}});
+b.onclick=()=>f.hidden=true;
+f.querySelector('img').src='img/f67e2f882b.jpg';
+for(let i=0;i<18;i++){const o=document.createElement('i');o.textContent='🐟';o.setAttribute('aria-hidden','true');o.style.cssText='top:'+(i*5.5)+'%;font-size:'+(1.2+i%4*.7)+'rem;animation-duration:'+(5+i%5)+'s;animation-delay:-'+(i*1.3)+'s';f.append(o)}addEventListener('keydown',e=>{if(e.key==='Escape')f.hidden=true})})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/solid.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+<script>
+(()=>{const r=document.documentElement,b=document.createElement('button');b.type='button';b.className='mode';
+const dark=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const maj=()=>{const d=dark();b.innerHTML='<i class="fa-solid fa-'+(d?'sun':'moon')+'" aria-hidden="true"></i>';b.setAttribute('aria-label',d?'Passer en mode clair':'Passer en mode sombre');b.title=b.getAttribute('aria-label');r.style.colorScheme=d?'dark':'light'};
+try{const t=localStorage.getItem('theme');if(t)r.dataset.theme=t}catch(e){}
+b.onclick=()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}maj()};
+maj();document.querySelector('nav .btn').before(b)})();
+</script>
+<script>
+(()=>{const h=document.getElementById('haut'),g=document.getElementById('prog');
+const maj=()=>{const m=document.documentElement.scrollHeight-innerHeight;g.style.width=(m>0?scrollY/m*100:0)+'%';h.hidden=scrollY<600};
+addEventListener('scroll',maj,{passive:true});maj();h.onclick=()=>scrollTo({top:0});
+const n=document.querySelector('nav'),b=document.createElement('button');b.type='button';b.id='menu';b.textContent='Menu';b.setAttribute('aria-expanded','false');
+const ouvre=o=>{n.classList.toggle('ouvert',o);b.setAttribute('aria-expanded',o)};
+b.onclick=()=>ouvre(!n.classList.contains('ouvert'));n.append(b);n.addEventListener('click',e=>{if(e.target.closest('a'))ouvre(false)});
+if(!/(^|\.)altheirfurax\.fr$|\.github\.io$/.test(location.hostname))return;
+const d=document.getElementById('lecteur'),z=d.querySelector('div');
+document.addEventListener('click',e=>{const a=e.target.closest('a.v,a.u');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;const id=new URL(a.href).searchParams.get('v');if(!id)return;e.preventDefault();
+const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='Vidéo YouTube';z.replaceChildren(f);d.querySelector('a').href=a.href;d.showModal()});
+d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>z.replaceChildren())})();
+</script>
+<script>
+(()=>{const q=document.getElementById('question'),e=document.getElementById('envoi');q.oninput=()=>e.href='mailto:altheirandfurax@gmail.com?subject=Question&body='+encodeURIComponent(q.value);
+const c=document.getElementById('gare'),g=c.getContext('2d'),b=document.getElementById('monte'),o=document.getElementById('score');
+let on=false,vies=3,pts=0,serie=0,rec=0,x=0,vit=0,n=0,faux=false,der=0,dec=0,msg='',tm=0;
+try{rec=+localStorage.getItem('record-train')||0}catch(e){}
+const rect=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};
+const portes=()=>[0,1,2].map(i=>x+i*230+110);
+const dessine=()=>{rect(0,0,720,300,'#2a1f4d');rect(0,150,720,90,'#4a2f5e');g.fillStyle='#fff1ea';g.beginPath();g.arc(640,50,24,0,7);g.fill();
+for(let i=0;i<9;i++){const bx=((i*110-dec*.15)%990+990)%990-110;rect(bx,110+i%3*25,70,130,'#1c1433');rect(bx+15,130+i%3*25,10,14,'#ffc533')}
+for(let i=0;i<3;i++){const tx=x+i*230;rect(tx,130,220,100,faux?'#5b6470':'#e5232b');rect(tx,185,220,12,'#fff1ea');[20,160].forEach(d=>rect(tx+d,145,42,32,'#bfe6ff'));rect(tx+88,142,44,86,faux?'#9aa0a8':'#ffc533');[45,175].forEach(d=>{g.fillStyle='#160d0d';g.beginPath();g.arc(tx+d,233,13,0,7);g.fill()})}
+rect(0,244,720,56,'#8a7f78');rect(0,244,720,6,'#ffc533');rect(348,252,24,26,'#e5232b');g.fillStyle='#ffd9b3';g.beginPath();g.arc(360,243,11,0,7);g.fill();rect(350,278,7,18,'#160d0d');rect(363,278,7,18,'#160d0d');
+g.fillStyle='#fff';g.font='700 20px Inter,sans-serif';g.textAlign='left';g.fillText('Score '+pts+'   Record '+rec,16,30);g.fillText('♥'.repeat(vies),16,58);
+if(tm>0){g.textAlign='center';g.font='400 40px Anton,Impact,sans-serif';g.fillText(msg,360,90)}};
+const train=()=>{n++;faux=n>2&&Math.random()<.25;x=-700;vit=Math.min(1000,300+n*30)*(.85+Math.random()*.3)};
+const dit=t=>{msg=t;tm=1;o.textContent=t};
+const perd=t=>{vies--;serie=0;dit(t);if(vies>0)return train();on=false;b.textContent='Rejouer';if(pts>rec){rec=pts;try{localStorage.setItem('record-train',rec)}catch(e){}}o.textContent='Score : '+pts+'. Eh furax tu sais quoi ? Je vais encore rater mon train là.';msg='Train raté !'};
+const boucle=h=>{const d=Math.min(.05,(h-der)/1000);der=h;tm-=d;if(on){x+=vit*d;dec+=vit*d;if(x>720){if(faux){pts++;dit('Bien vu, mauvais train !');train()}else perd('Trop tard !')}}dessine();if(on||tm>0)requestAnimationFrame(boucle)};
+const jouer=()=>{if(!on){on=true;vies=3;pts=serie=n=0;b.textContent='Monter !';o.textContent='C’est parti !';train();der=performance.now();requestAnimationFrame(boucle);return}
+const e=Math.min(...portes().map(p=>Math.abs(p-360)));if(e>330)return;if(faux)return perd('C’était le mauvais train !');if(e>40)return perd('À côté de la porte !');
+serie++;const gain=(e<12?3:1)+(serie>=5?1:0);pts+=gain;dit((e<12?'Parfait ! +':'À bord ! +')+gain);train()};
+b.onclick=jouer;c.onpointerdown=()=>{if(on)jouer()};addEventListener('keydown',e=>{if(e.code==='Space'&&on){e.preventDefault();if(!e.repeat&&e.target!==b)jouer()}});
+b.addEventListener('keyup',e=>{if(e.code==='Space')e.preventDefault()});b.addEventListener('keydown',e=>{if(e.code==='Space'&&on&&!e.repeat)jouer()});
+x=40;dessine()})();
+</script>
+<script>
+(()=>{const L={fish:'Membre de la Team Fish',train:'Train parfait',chef:'Chef de gare : 10 points au jeu',hasard:'Au petit bonheur la chance',nuit:'Oiseau de nuit'};
+let ok=[];try{ok=JSON.parse(localStorage.getItem('succes'))||[]}catch(e){}
+const t=document.getElementById('toast'),box=document.createElement('div');box.className='succes';document.querySelector('.terminus').append(box);let m;
+const maj=()=>{box.innerHTML='<p>Succès cachés : '+ok.length+' / '+Object.keys(L).length+'</p>';Object.keys(L).forEach(k=>{const s=document.createElement('span'),v=ok.includes(k);s.textContent=v?'🏆 '+L[k]:'🔒 ???';if(v)s.className='eu';box.append(s)})};
+const gagne=k=>{if(ok.includes(k))return;ok.push(k);try{localStorage.setItem('succes',JSON.stringify(ok))}catch(e){}maj();t.textContent='🏆 Succès débloqué : '+L[k];t.classList.add('vu');(document.querySelector('#fish:not([hidden])')||document.body).append(t);clearTimeout(m);m=setTimeout(()=>t.classList.remove('vu'),3500)};
+const f=document.getElementById('fish');new MutationObserver(()=>{if(!f.hidden)gagne('fish')}).observe(f,{attributes:true,attributeFilter:['hidden']});
+const sc=document.getElementById('score');sc&&new MutationObserver(()=>{const x=sc.textContent;if(x.startsWith('Parfait'))gagne('train');const n=x.match(/^Score : (\d+)/);if(n&&+n[1]>=10)gagne('chef')}).observe(sc,{childList:true,characterData:true,subtree:true});
+document.addEventListener('click',e=>{if(e.target.closest('.alea'))gagne('hasard');if(e.target.closest('.mode')&&document.documentElement.dataset.theme==='dark')gagne('nuit')});
+maj()})();
+</script>
+</body>
+</html>

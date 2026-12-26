@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galerie | Altheir &amp; Furax</title>
+<meta name="claude:search" content="Site de la chaîne YouTube Altheir &amp; Furax, un duo de vidéastes qui fait des parodies. On y trouve les liens vers les vidéos, les Twitch, les réseaux et le contact. Style rouge à gros titres, bandeau défilant et cartes de vidéos.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<link rel="icon" href="img/6b93cb47d7.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Altheir &amp; Furax">
+<meta property="og:description" content="Deux jeunes vidéastes, des vidéos à but parodique.">
+<meta property="og:url" content="https://altheirfurax.fr/">
+<meta property="og:image" content="https://altheirfurax.fr/apercu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e5232b">
+</head>
+<body>
+<nav><a href="index.html" style="display:flex;align-items:center;gap:.6rem"><img src="img/6b93cb47d7.jpg" alt="" width="40" height="40" style="border-radius:50%;border:2px solid var(--red)">Altheir &amp; Furax</a><a class="page" href="index.html">Accueil</a><a class="page" href="decouvrir.html">Découvrir</a><a class="page" href="galerie.html" aria-current="page">Galerie</a><a class="page" href="bonus.html">Bonus</a><a class="btn" href="https://www.youtube.com/@AltheirAndFurax?sub_confirmation=1" target="_blank" rel="noopener">S’abonner</a></nav>
+<main id="top">
+<section id="galerie"><h2>Liberty Craft</h2><p style="margin-bottom:1.5rem">Cet été-là, on a reconstruit une ville entièrement en survie.</p><div class="galerie"><button type="button"><img src="img/40adb2f548.jpg" alt="La place de l’e-sport et son moulin"><span>La place de l’e-sport et son moulin</span></button><button type="button"><img src="img/241f871d5c.jpg" alt="Altheir devant le moulin"><span>Altheir devant le moulin</span></button><button type="button"><img src="img/819dba11aa.jpg" alt="La banque « Chez Max »"><span>La banque « Chez Max »</span></button><button type="button"><img src="img/22942cfaba.jpg" alt="Le moulin au clair de lune"><span>Le moulin au clair de lune</span></button><button type="button"><img src="img/fdc4e79bcd.jpg" alt="La cabane de pêcheur"><span>La cabane de pêcheur</span></button><button type="button"><img src="img/f6aa96419b.jpg" alt="La ville au coucher du soleil"><span>La ville au coucher du soleil</span></button><button type="button"><img src="img/2d1d73e32c.jpg" alt="Le ponton et la statue"><span>Le ponton et la statue</span></button></div></section>
+<dialog id="photo" aria-label="Image agrandie"><img alt=""><button type="button">Fermer</button></dialog>
+</main>
+<footer class="terminus"><div class="rail" aria-hidden="true"><div class="rame"><b></b><b></b><b></b></div></div>
+<img src="img/6b93cb47d7.jpg" alt="" width="72" height="72"><p class="nom">Altheir <span>&amp;</span> Furax</p>
+<p>Terminus, tout le monde descend. Sauf ceux qui ont encore raté leur train.</p>
+<p class="liens"><a href="https://www.youtube.com/@AltheirAndFurax" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/PkP5BD3" target="_blank" rel="noopener">Discord</a><a href="mailto:altheirandfurax@gmail.com">E-mail</a><a href="#top">Remonter</a></p></footer>
+<div id="fish" role="dialog" aria-label="Team Fish" hidden><div class="carte"><img alt="Miniature « Fish, El Big Boss »"><b>Team Fish</b><p>Félicitations, vous venez de rejoindre la Team Fish. El Big Boss vous remercie.</p><button type="button">Accepter mon destin</button></div></div>
+<div id="prog" aria-hidden="true"></div><button type="button" id="haut" aria-label="Retour en haut" hidden>↑</button>
+<dialog id="lecteur" aria-label="Lecteur vidéo"><div></div><button type="button">Fermer</button><a target="_blank" rel="noopener">Ouvrir sur YouTube</a></dialog>
+<div id="toast" role="status"></div>
+<script>
+(()=>{const f=document.getElementById('fish'),b=f.querySelector('button');let n=0,t;
+document.querySelector('nav img').addEventListener('click',e=>{e.preventDefault();clearTimeout(t);t=setTimeout(()=>n=0,2000);if(++n===5){n=0;f.hidden=false;b.focus()}});
+b.onclick=()=>f.hidden=true;
+f.querySelector('img').src='img/f67e2f882b.jpg';
+for(let i=0;i<18;i++){const o=document.createElement('i');o.textContent='🐟';o.setAttribute('aria-hidden','true');o.style.cssText='top:'+(i*5.5)+'%;font-size:'+(1.2+i%4*.7)+'rem;animation-duration:'+(5+i%5)+'s;animation-delay:-'+(i*1.3)+'s';f.append(o)}addEventListener('keydown',e=>{if(e.key==='Escape')f.hidden=true})})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/solid.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+<script>
+(()=>{const r=document.documentElement,b=document.createElement('button');b.type='button';b.className='mode';
+const dark=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const maj=()=>{const d=dark();b.innerHTML='<i class="fa-solid fa-'+(d?'sun':'moon')+'" aria-hidden="true"></i>';b.setAttribute('aria-label',d?'Passer en mode clair':'Passer en mode sombre');b.title=b.getAttribute('aria-label');r.style.colorScheme=d?'dark':'light'};
+try{const t=localStorage.getItem('theme');if(t)r.dataset.theme=t}catch(e){}
+b.onclick=()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}maj()};
+maj();document.querySelector('nav .btn').before(b)})();
+</script>
+<script>
+(()=>{const h=document.getElementById('haut'),g=document.getElementById('prog');
+const maj=()=>{const m=document.documentElement.scrollHeight-innerHeight;g.style.width=(m>0?scrollY/m*100:0)+'%';h.hidden=scrollY<600};
+addEventListener('scroll',maj,{passive:true});maj();h.onclick=()=>scrollTo({top:0});
+const n=document.querySelector('nav'),b=document.createElement('button');b.type='button';b.id='menu';b.textContent='Menu';b.setAttribute('aria-expanded','false');
+const ouvre=o=>{n.classList.toggle('ouvert',o);b.setAttribute('aria-expanded',o)};
+b.onclick=()=>ouvre(!n.classList.contains('ouvert'));n.append(b);n.addEventListener('click',e=>{if(e.target.closest('a'))ouvre(false)});
+if(!/(^|\.)altheirfurax\.fr$|\.github\.io$/.test(location.hostname))return;
+const d=document.getElementById('lecteur'),z=d.querySelector('div');
+document.addEventListener('click',e=>{const a=e.target.closest('a.v,a.u');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;const id=new URL(a.href).searchParams.get('v');if(!id)return;e.preventDefault();
+const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='Vidéo YouTube';z.replaceChildren(f);d.querySelector('a').href=a.href;d.showModal()});
+d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>z.replaceChildren())})();
+</script>
+<script>
+(()=>{const d=document.getElementById('photo'),i=d.querySelector('img');document.querySelectorAll('.galerie button').forEach(b=>b.onclick=()=>{const m=b.querySelector('img');i.src=m.src;i.alt=m.alt;d.showModal()});d.querySelector('button').onclick=()=>d.close()})();
+</script>
+<script>
+(()=>{const L={fish:'Membre de la Team Fish',train:'Train parfait',chef:'Chef de gare : 10 points au jeu',hasard:'Au petit bonheur la chance',nuit:'Oiseau de nuit'};
+let ok=[];try{ok=JSON.parse(localStorage.getItem('succes'))||[]}catch(e){}
+const t=document.getElementById('toast'),box=document.createElement('div');box.className='succes';document.querySelector('.terminus').append(box);let m;
+const maj=()=>{box.innerHTML='<p>Succès cachés : '+ok.length+' / '+Object.keys(L).length+'</p>';Object.keys(L).forEach(k=>{const s=document.createElement('span'),v=ok.includes(k);s.textContent=v?'🏆 '+L[k]:'🔒 ???';if(v)s.className='eu';box.append(s)})};
+const gagne=k=>{if(ok.includes(k))return;ok.push(k);try{localStorage.setItem('succes',JSON.stringify(ok))}catch(e){}maj();t.textContent='🏆 Succès débloqué : '+L[k];t.classList.add('vu');(document.querySelector('#fish:not([hidden])')||document.body).append(t);clearTimeout(m);m=setTimeout(()=>t.classList.remove('vu'),3500)};
+const f=document.getElementById('fish');new MutationObserver(()=>{if(!f.hidden)gagne('fish')}).observe(f,{attributes:true,attributeFilter:['hidden']});
+const sc=document.getElementById('score');sc&&new MutationObserver(()=>{const x=sc.textContent;if(x.startsWith('Parfait'))gagne('train');const n=x.match(/^Score : (\d+)/);if(n&&+n[1]>=10)gagne('chef')}).observe(sc,{childList:true,characterData:true,subtree:true});
+document.addEventListener('click',e=>{if(e.target.closest('.alea'))gagne('hasard');if(e.target.closest('.mode')&&document.documentElement.dataset.theme==='dark')gagne('nuit')});
+maj()})();
+</script>
+</body>
+</html>
